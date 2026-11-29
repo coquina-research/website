@@ -1,0 +1,51 @@
+/* Coquina Research — shared tokens and base styles (see the Front-end Style Guide) */
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/IBMPlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root,[data-theme="shell"]{
+  --surface:#F6E8D5;--surface-raised:#FBF3E8;--rule:#E2D3BE;
+  --ink:#1F2A33;--ink-muted:#5C6B73;--slate:#5C6B73;
+  --action:#1F2A33;--on-action:#F6E8D5;
+  --deep:#1F2A33;--on-deep:#F6E8D5;
+  --peach:#E6B89C;--orange:#D96C4A;--orange-text:#A8492A;
+  color-scheme:light;
+}
+[data-theme="night"],[data-theme="dark"]{
+  --surface:#1F2A33;--surface-raised:#26333D;--rule:#34434E;
+  --ink:#F6E8D5;--ink-muted:#B9C3C9;--slate:#8A9AA3;
+  --action:#E6B89C;--on-action:#1F2A33;
+  --deep:#151D23;--on-deep:#F6E8D5;
+  --peach:#5A4234;--orange:#D96C4A;--orange-text:#EE9A7A;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --surface:#1F2A33;--surface-raised:#26333D;--rule:#34434E;
+    --ink:#F6E8D5;--ink-muted:#B9C3C9;--slate:#8A9AA3;
+    --action:#E6B89C;--on-action:#1F2A33;
+    --deep:#151D23;--on-deep:#F6E8D5;
+    --peach:#5A4234;--orange:#D96C4A;--orange-text:#EE9A7A;
+    color-scheme:dark;
+  }
+}
+:root{
+  --font-sans:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --space-1:4px;--space-2:8px;--space-4:16px;--space-8:32px;
+  --radius-sm:2px;--radius-md:4px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/26px var(--font-sans)}
+a{color:var(--action);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+img{max-width:100%}
+.label{font:500 12px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--radius-sm);font:600 15px/1 var(--font-sans);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--action);color:var(--on-action)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--slate)}
+.btn-secondary:hover{background:var(--surface-raised)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

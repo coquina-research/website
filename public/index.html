@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coquina Research — Open-source engineering tools</title>
+<meta name="description" content="Free, open-source engineering tools for cryogenic, thermal-fluid and process systems.">
+<link rel="icon" href="assets/coquina-mark-light.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Coquina Research">
+<meta property="og:description" content="Free, open-source engineering tools for cryogenic, thermal-fluid and process systems.">
+<meta property="og:image" content="https://coquinaresearch.com/assets/coquina-avatar-navy.png">
+<meta property="og:url" content="https://coquinaresearch.com/">
+<meta name="theme-color" content="#F6E8D5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F2A33" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('coquina-theme'); } catch (e) {}
+    if (t === 'shell' || t === 'night') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="coquina.css">
+<style>
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  @media (max-width:600px){.wrap{padding:0 16px}}
+  header.site{border-bottom:1px solid var(--rule)}
+  header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+  .brand{display:flex}
+  .brand img{height:44px;width:auto;display:block}
+  .logo-dark{display:none!important}
+  [data-theme="night"] .logo-light,[data-theme="dark"] .logo-light{display:none!important}
+  [data-theme="night"] .logo-dark,[data-theme="dark"] .logo-dark{display:block!important}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme]) .logo-light{display:none!important}
+    :root:not([data-theme]) .logo-dark{display:block!important}
+  }
+  nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
+  nav.main a:not(.btn){color:var(--ink);text-decoration:none}
+  nav.main a:not(.btn):hover{text-decoration:underline}
+  .theme-toggle{background:none;border:1px solid var(--slate);color:var(--ink);border-radius:var(--radius-sm);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:96px;padding-bottom:80px}
+  @media (max-width:600px){.hero{padding-top:48px;padding-bottom:48px;gap:32px}}
+  .hero-text{flex:999 1 520px;min-width:0}
+  .hero h1{margin:0;font-size:clamp(36px,5vw,52px);line-height:1.12;font-weight:600;letter-spacing:-.01em;max-width:680px}
+  .lede{margin:24px 0 0;font-size:19px;line-height:30px;color:var(--ink-muted);max-width:600px}
+  .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+  .hero-art{flex:1 1 320px;min-width:0;max-width:460px}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .eyebrow{margin:0 0 16px;color:var(--orange-text)}
+  .glance{display:flex;flex-wrap:wrap;border:1px solid var(--slate);background:var(--surface-raised)}
+  .glance div{flex:1 1 220px;padding:16px 20px;border-right:1px solid var(--rule)}
+  .glance div:last-child{border-right:0}
+  .glance .label{color:var(--ink-muted)}
+  .glance p{margin:4px 0 0;font-weight:600}
+  section.block{padding-top:96px}
+  @media (max-width:600px){section.block{padding-top:64px}}
+  .kicker{margin:0 0 8px;color:var(--ink-muted)}
+  h2{margin:0 0 32px;font-size:32px;line-height:40px;font-weight:600}
+  .intro{margin:-20px 0 32px;color:var(--ink-muted);max-width:640px}
+  .cards{display:flex;flex-wrap:wrap;gap:16px}
+  .card{flex:1 1 260px;min-width:0;background:var(--surface-raised);border:1px solid var(--rule);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:12px}
+  .card h3{margin:0;font-size:20px;line-height:28px;font-weight:600}
+  .card p{margin:0;font-size:15px;line-height:24px;color:var(--ink-muted)}
+  .card .code{display:flex;align-items:center;gap:8px;color:var(--ink-muted)}
+  .swatch{width:12px;height:12px;display:inline-block}
+  .tool{flex:1 1 400px;background:var(--surface);border-color:var(--slate)}
+  .tool h3{font-family:var(--font-mono);font-weight:500}
+  .tool-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .tag{background:var(--peach);color:var(--ink);padding:4px 8px;border-radius:var(--radius-sm)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{border:1px solid var(--rule);padding:4px 8px;border-radius:var(--radius-sm);color:var(--ink-muted)}
+  .tool a{font-weight:600;font-size:15px}
+  .about{margin-top:96px;background:var(--deep);color:var(--on-deep)}
+  .about .wrap{display:flex;flex-wrap:wrap;gap:48px;padding-top:80px;padding-bottom:80px}
+  .about h2{margin:0}
+  .about p{margin:16px 0 0}
+  .about .lead{flex:1 1 320px;min-width:0}
+  .about .lead p{max-width:620px}
+  .about .lead p{max-width:460px}
+  .facts{flex:2 1 480px;min-width:0;display:flex;flex-wrap:wrap;gap:32px}
+  .facts div{flex:1 1 220px;border-top:2px solid var(--on-deep);padding-top:16px}
+  .facts p{margin:8px 0 0}
+  .contact{padding-top:96px;padding-bottom:96px}
+  @media (max-width:600px){.contact{padding-top:64px;padding-bottom:64px}}
+  .contact-box{background:var(--peach);color:var(--ink);padding:48px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+  @media (max-width:600px){.contact-box{padding:24px}}
+  .contact-box h2{margin:0}
+  .contact-box p{margin:12px 0 0;max-width:560px}
+  footer.site{border-top:1px solid var(--rule)}
+  footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;line-height:22px;color:var(--ink-muted)}
+  footer.site nav{display:flex;gap:24px}
+  footer.site a{color:var(--ink-muted)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Coquina Research home">
+      <img class="logo-light" src="assets/coquina-lockup-light.svg" alt="Coquina Research" width="462" height="128">
+      <img class="logo-dark" src="assets/coquina-lockup-dark.svg" alt="Coquina Research" width="462" height="128">
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-primary" href="https://github.com/coquina-research">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="label eyebrow">Open-source engineering tools</p>
+      <h1>Engineering software you can inspect.</h1>
+      <p class="lede">Coquina Research builds free, open-source tools for cryogenic, thermal-fluid and process engineering, with every method documented and every correlation cited.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://github.com/coquina-research">View on GitHub</a>
+        <a class="btn btn-secondary" href="#approach">See the approach</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 340">
+        <path d="M440 0V300A300 300 0 0 1 140 0Z" fill="var(--ink)"/>
+        <path d="M440 0L218 202A300 300 0 0 0 330 278Z" fill="var(--orange)"/>
+        <path d="M440 0L156 96M440 0L218 202M440 0L330 278M440 0L140 0" stroke="var(--surface)" stroke-width="8"/>
+        <rect x="24" y="236" width="168" height="104" fill="var(--peach)"/>
+        <rect x="96" y="196" width="64" height="40" fill="var(--slate)"/>
+        <rect x="224" y="308" width="216" height="32" fill="var(--slate)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="At a glance">
+    <div class="glance">
+      <div><span class="label">Focus</span><p>Cryogenics · thermal-fluid · process</p></div>
+      <div><span class="label">License</span><p>Free and open source</p></div>
+      <div><span class="label">Based</span><p>Madison, Wisconsin</p></div>
+      <div><span class="label">Status</span><p style="color:var(--orange-text)">Early development</p></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="approach">
+    <p class="label kicker">Approach</p>
+    <h2>How the tools are built</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="code"><span class="swatch" style="background:var(--ink)"></span><span class="label">01</span></div>
+        <h3>Cited</h3>
+        <p>Every correlation and property source is named, with its validity range, so you can check the method behind each number.</p>
+      </article>
+      <article class="card">
+        <div class="code"><span class="swatch" style="background:var(--orange)"></span><span class="label">02</span></div>
+        <h3>Tested</h3>
+        <p>Results are checked against published data and worked examples, and the test cases ship with the code.</p>
+      </article>
+      <article class="card">
+        <div class="code"><span class="swatch" style="background:var(--slate)"></span><span class="label">03</span></div>
+        <h3>Open</h3>
+        <p>Free to use, read and modify. Issues, discussions and pull requests are welcome.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="lead">
+        <p class="label" style="margin:0 0 8px">About</p>
+        <h2>Many small, careful parts.</h2>
+        <p>Coquina is the Florida shell rock: countless tiny shells cemented into stone strong enough to build forts from. Good engineering software works the same way.</p>
+        <p>Coquina Research is an independent open-source project based in Madison, Wisconsin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="follow">
+    <div class="contact-box">
+      <div>
+        <h2>Follow along or contribute</h2>
+        <p>The tools are developed in the open. Star a repository to follow progress, or open an issue to suggest a feature or report a problem.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/coquina-research">github.com/coquina-research</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Coquina Research · Madison, Wisconsin</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/coquina-research">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t === 'dark') return 'night'; if (t === 'light') return 'shell'; if (t) return t;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'shell';
+    }
+    btn.addEventListener('click', function () {
+      var next = current() === 'night' ? 'shell' : 'night';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('coquina-theme', next); } catch (e) {}
+    });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
